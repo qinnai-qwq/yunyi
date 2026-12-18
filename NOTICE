@@ -1,0 +1,16 @@
+云驿（YunYi）授权范围
+
+本仓库不是整体开源，授权按目录区分：
+
+- 开源部分：engine/ 目录（以及 Engine.vcxproj、公开的引擎文档与蓝图）
+  采用 MIT License，见根目录 LICENSE 文件。
+
+- 闭源部分：app/、frontend/ 以及其余未明确标注开源的目录
+  版权归作者所有，保留所有权利（All rights reserved）。
+
+第三方组件遵循各自协议：
+- OpenSSL（third_party/openssl，4.0.1）— Apache License 2.0
+- cpp-httplib（third_party/httplib，0.50.1）— MIT
+- nlohmann/json（third_party/nlohmann_json，3.12.0）— MIT
+- Vue / Pinia / Vue Router（frontend/ 前端依赖）— MIT
+- WebView2 SDK（webview2-sdk/）— Microsoft 的 WebView2 许可条款

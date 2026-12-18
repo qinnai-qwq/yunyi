@@ -5,7 +5,7 @@
 # 用法:  bash sync_public.sh
 #
 # 前提:
-#   - 已在本地仓库目录（master 工作区干净）
+#   - 已在本地仓库目录（master 工作区干净，改动需先提交）
 #   - gh CLI 已登录 qinnai-qwq 账号（gh auth switch --user qinnai-qwq）
 #
 # 安全设计:
@@ -27,26 +27,27 @@ else
   PUSH_URL="release"
 fi
 
-# 公开路径白名单：只同步这些（master 的 app/dist/third_party/webview2-sdk 永不进入）
+# 公开路径白名单：只同步这些（master 的 app/frontend/dist/webview2-sdk 永不进入）
 PUBLIC_PATHS=(
   ".gitattributes"
   ".gitignore"
-  "core"
-  "framework"
-  "Core.vcxproj"
-  "Framework.vcxproj"
+  "engine"
+  "Engine.vcxproj"
+  "Engine.vcxproj.filters"
+  "LICENSE"
+  "NOTICE"
   "README.md"
   "SVG"
-  # docs 只公开引擎向文档；CHANGELOG/Document/TROUBLESHOOTING/director-api 仅 master 保留
+  "tools"
+  # docs 只公开引擎向文档；CHANGELOG/Document/TROUBLESHOOTING 仅 master 保留
+  "docs/DESIGN.md"
   "docs/protocol.md"
   "docs/rest-api.md"
   "icon.ico"
   "resource.rc"
   "sync_public.sh"
-  "云驿.slnx"
-  "云驿.vcxproj"
-  "云驿.vcxproj.filters"
-  "云驿GUI.vcxproj"
+  # Engine 编译需要的 OpenSSL 头文件 / 导入库 / 运行时 DLL
+  "third_party/openssl"
 )
 
 echo "[1/4] 切到 public 分支..."
@@ -57,35 +58,55 @@ for p in "${PUBLIC_PATHS[@]}"; do
   git checkout master -- "$p" 2>/dev/null || echo "  (跳过不存在: $p)"
 done
 
-# 移除 public 分支上已废弃的顶层目录（旧 NetEngine / 误入的 app/dist）
-for stale in NetEngine app dist third_party webview2-sdk; do
+# 移除 public 分支上已废弃的路径（旧结构 / 闭源工程 / 误入产物）
+# 必须连工作区一起删（-f），否则后面的 git add 会把残留文件又加回去
+STALE_PATHS=(
+  "NetEngine"
+  "core"
+  "framework"
+  "Core.vcxproj"
+  "Framework.vcxproj"
+  "云驿.slnx"
+  "云驿.vcxproj"
+  "云驿.vcxproj.filters"
+  "云驿GUI.vcxproj"
+  "app"
+  "frontend"
+  "dist"
+  "webview2-sdk"
+  "webview2"
+  "third_party/httplib"
+  "third_party/nlohmann_json"
+  "third_party/vcpkg_tmp"
+  "third_party/openssl/openssl.nupkg"
+)
+for stale in "${STALE_PATHS[@]}"; do
   if git ls-files --error-unmatch "$stale" >/dev/null 2>&1; then
-    echo "  移除废弃目录: $stale"
-    git rm -r --cached --quiet "$stale" 2>/dev/null || true
+    echo "  移除废弃路径: $stale"
+    git rm -r -f --quiet --ignore-unmatch -- "$stale" 2>/dev/null || true
   fi
 done
 
 # 移除 public 分支上不公开的文档（含闭源 app 层内部细节，仅 master 保留）
-# 用 git rm -f（连工作区一起删）：否则后续 git add -A 会把残留文件又加回去
-for stale in docs/CHANGELOG.md docs/Document.md docs/TROUBLESHOOTING.md docs/director-api.md; do
+for stale in docs/CHANGELOG.md docs/Document.md docs/TROUBLESHOOTING.md; do
   if git ls-files --error-unmatch "$stale" >/dev/null 2>&1; then
     echo "  移除不公开文档: $stale"
-    git rm -f --quiet "$stale" 2>/dev/null || true
+    git rm -f --quiet -- "$stale" 2>/dev/null || true
   fi
 done
 
-# public 分支的 .gitignore 在 master 基础上额外排除 dist/（发行走 Releases，不入开源仓库）
-if ! grep -q "^dist/$" .gitignore 2>/dev/null; then
-  printf "\n# public 分支专用：dist 发行产物不入开源仓库\ndist/\n" >> .gitignore
-  echo "  已追加 dist/ 到 public .gitignore"
-fi
-
 echo "[3/4] 提交并推送 qinnai-qwq..."
-git add -A
-git commit -m "sync: 同步 master 开源部分到 public" 2>/dev/null || echo "  无变更，跳过提交"
-# 先 fetch release 更新 --force-with-lease 的基准（上次推送后远程可能已变）
+git add -A -- "${PUBLIC_PATHS[@]}" .gitignore
+if git diff --cached --quiet; then
+  echo "  无变更，跳过提交"
+else
+  git commit -m "sync: 同步 master 开源部分到 public"
+fi
+# 先 fetch release 更新期望 SHA（上次推送后远程可能已变）
 git fetch release 2>/dev/null || true
-git push --force-with-lease "$PUSH_URL" public:master
+# 显式给出期望的远程 SHA：$PUSH_URL 是 URL 没有跟踪分支，裸 --force-with-lease 会报 stale info
+LEASE_BASE="$(git rev-parse --verify refs/remotes/release/master)"
+git push --force-with-lease="master:${LEASE_BASE}" "$PUSH_URL" public:master
 
 echo "[4/4] 切回 master..."
 git checkout master

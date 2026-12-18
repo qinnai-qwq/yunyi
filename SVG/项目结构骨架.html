@@ -3,81 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light only">
-<title>网络引擎宏观架构图</title>
+<title>云驿 项目结构 (v1.3.0)</title>
 <style>
-  html, body { background:#ffffff !important; margin:0; padding:16px; color-scheme: light only; }
-  svg { width:100%; height:auto; display:block; }
-  text { fill:#000000 !important; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+  html, body { background:#ffffff !important; margin:0; color-scheme: light only; }
+  body { padding:24px; font-family:"Consolas","Menlo","PingFang SC",monospace; }
+  .title { font-size:16px; font-weight:bold; color:#000000; margin-bottom:14px; }
+  pre { font-size:14.5px; line-height:1.65; color:#000000; margin:0; }
+  .solution { color:#7a3fae; font-weight:bold; }
+  .folder { color:#1e6fb0; font-weight:bold; }
+  .cpp { color:#c25b1e; }
+  .h { color:#2f8f5b; }
+  .comment { color:#999999; }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
-
-  <!-- Row1: 应用层 -->
-  <rect x="20" y="20" width="960" height="70" rx="10" fill="#c3d1a8" stroke="#8fa06e" stroke-width="2"/>
-  <text x="500" y="62" font-size="20" text-anchor="middle" font-weight="bold">上层应用程序（RelayApp / HostAgentApp / 未来 PlayerAgent、CLI 工具…）</text>
-
-  <!-- Row2: API层，两块 -->
-  <rect x="20" y="110" width="620" height="70" rx="10" fill="#94b877" stroke="#6f8c52" stroke-width="2"/>
-  <text x="330" y="152" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="bold">HTTP / JSON API（给 webview 前端调用）</text>
-
-  <rect x="660" y="110" width="320" height="70" rx="10" fill="#b9d3ea" stroke="#7fa8c9" stroke-width="2"/>
-  <text x="820" y="152" font-size="18" text-anchor="middle" font-weight="bold">C++ 原生 API（App内直接链接）</text>
-
-  <!-- 调用方向箭头：Row1 -> Row2 -->
-  <defs>
-    <marker id="callArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#c0392b"/>
-    </marker>
-  </defs>
-  <line x1="330" y1="110" x2="330" y2="92" stroke="#c0392b" stroke-width="2" marker-end="url(#callArrow)"/>
-  <line x1="820" y1="110" x2="820" y2="92" stroke="#c0392b" stroke-width="2" marker-end="url(#callArrow)"/>
-  <text x="1000" y="105" font-size="12" fill="#c0392b" text-anchor="end">红色箭头 = 合法调用方向</text>
-
-  <!-- Row3: 桥接层 + 核心引擎宽条 -->
-  <rect x="20" y="200" width="300" height="200" rx="10" fill="#4d7ea8" stroke="#345a78" stroke-width="2"/>
-  <text x="170" y="290" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">HTTP 服务 + JSON 桥接层</text>
-  <text x="170" y="316" font-size="13" text-anchor="middle" fill="#e6f0f7">(cpp-httplib)</text>
-
-  <rect x="340" y="200" width="130" height="90" rx="8" fill="#bcdedb" stroke="#5aa79f" stroke-width="2"/>
-  <text x="405" y="238" font-size="13" text-anchor="middle">JSON 序列化</text>
-  <text x="405" y="258" font-size="13" text-anchor="middle">(nlohmann::json)</text>
-
-  <rect x="340" y="310" width="130" height="90" rx="8" fill="#bcdedb" stroke="#5aa79f" stroke-width="2"/>
-  <text x="405" y="348" font-size="13" text-anchor="middle">路由/请求</text>
-  <text x="405" y="368" font-size="13" text-anchor="middle">分发绑定</text>
-
-  <!-- Director 门面条：唯一合法入口 -->
-  <rect x="490" y="200" width="490" height="46" rx="8" fill="#e8b23d" stroke="#b8862a" stroke-width="2"/>
-  <text x="735" y="228" font-size="17" text-anchor="middle" font-weight="bold">Director  ← 引擎唯一门面 / 对外API入口</text>
-
-  <line x1="330" y1="180" x2="700" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#callArrow)"/>
-  <line x1="820" y1="180" x2="750" y2="200" stroke="#c0392b" stroke-width="2" marker-end="url(#callArrow)"/>
-
-  <!-- 内部私有模块：虚线框，标注"仅Director可调" -->
-  <rect x="490" y="256" width="490" height="144" rx="10" fill="#5a8ec0" stroke="#345a78" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="735" y="276" font-size="12" text-anchor="middle" fill="#ffe9c2">▼ 内部私有，外部一律不可直接调用，只能通过Director ▼</text>
-  <text x="735" y="300" font-size="14" text-anchor="middle" fill="#ffffff">Session / Scheduler / TunnelManager</text>
-  <text x="735" y="324" font-size="14" text-anchor="middle" fill="#ffffff">TransportCore（IOCP） / TlsPskContext</text>
-  <text x="735" y="348" font-size="14" text-anchor="middle" fill="#ffffff">FrameCodec / FrameDispatcher / PortPool</text>
-  <text x="735" y="384" font-size="12" text-anchor="middle" fill="#cfe3f2">（业务无关，不知道"房间/连接码"这些概念）</text>
-
-  <line x1="735" y1="246" x2="735" y2="254" stroke="#333333" stroke-width="1.5" marker-end="url(#callArrow)"/>
-  <text x="800" y="250" font-size="11" fill="#555555">Director内部调度↓</text>
-
-  <!-- Row4: 平台适配 -->
-  <rect x="20" y="440" width="960" height="90" rx="10" fill="#dfeee9" stroke="#a9cfc4" stroke-width="2"/>
-  <rect x="50" y="465" width="270" height="40" rx="6" fill="#2f5f6b" />
-  <text x="185" y="490" font-size="15" text-anchor="middle" fill="#ffffff">Windows（IOCP）</text>
-
-  <rect x="360" y="465" width="270" height="40" rx="6" fill="#2f5f6b" opacity="0.5"/>
-  <text x="495" y="490" font-size="15" text-anchor="middle" fill="#ffffff">Linux（epoll，预留）</text>
-
-  <rect x="670" y="465" width="270" height="40" rx="6" fill="#2f5f6b" opacity="0.5"/>
-  <text x="805" y="490" font-size="15" text-anchor="middle" fill="#ffffff">macOS（kqueue，预留）</text>
-
-  <text x="500" y="550" font-size="15" text-anchor="middle" fill="#666666">系统平台层</text>
-
-</svg>
+<div class="title">云驿 项目结构 (v1.3.0 · 2026-12-18)</div>
+<pre>
+<span class="solution">Engine.vcxproj</span>                            <span class="comment">静态库项目 (engine/ → Engine.lib，MIT 开源)</span>
+<span class="solution">云驿.vcxproj</span>                               <span class="comment">主 exe 项目 (中继 + 房主端后端，链接 Engine.lib)</span>
+<span class="solution">云驿GUI.vcxproj</span>                           <span class="comment">GUI 桌面客户端项目 (WebView2 宿主)</span>
+│
+├─ <span class="folder">engine/</span>                                 <span class="comment">Engine.lib — 网络引擎 (开源 MIT，原 core + framework 合并)</span>
+│  ├─ <span class="folder">include/yunyi/</span>                       <span class="comment">头文件 (命名空间 yunyi)</span>
+│  │  ├─ <span class="folder">eventloop/</span>  <span class="h">TransportCore</span>.h       <span class="comment">IOCP 异步 I/O (双栈)</span>
+│  │  ├─ <span class="folder">tls/</span>       <span class="h">TlsPskContext</span>.h          <span class="comment">OpenSSL TLS-PSK (memory BIO)</span>
+│  │  ├─ <span class="folder">protocol/</span> <span class="h">FrameCodec</span>.h            <span class="comment">控制帧编解码 (大端序)</span>
+│  │  ├─ <span class="folder">net/</span>      <span class="h">NetUtil</span>.h               <span class="comment">双栈网络工具</span>
+│  │  ├─ <span class="folder">pool/</span>     <span class="h">PortPool</span>.h               <span class="comment">端口池</span>
+│  │  ├─ <span class="folder">log/</span>      <span class="h">Logger</span>.h                <span class="comment">日志单例</span>
+│  │  ├─ <span class="folder">util/</span>     <span class="h">ConnectionCode</span>.h, <span class="h">StunClient</span>.h  <span class="comment">连接码 + STUN</span>
+│  │  ├─ <span class="folder">engine/</span>   <span class="h">Scheduler</span>.h, <span class="h">FrameDispatcher</span>.h  <span class="comment">调度 / 帧分发</span>
+│  │  ├─ <span class="folder">session/</span>  <span class="h">Session</span>.h, <span class="h">Tunnel</span>.h, <span class="h">TunnelManager</span>.h, <span class="h">RateLimiter</span>.h
+│  │  ├─ <span class="folder">channel/</span>  <span class="h">TlsChannel</span>.h, <span class="h">ControlLink</span>.h, <span class="h">ControlChannel</span>.h
+│  │  ├─ <span class="folder">p2p/</span>      <span class="h">P2PTunnel</span>.h, <span class="h">P2PCoordinator</span>.h  <span class="comment">打洞隧道 + 协调接口</span>
+│  │  └─ <span class="folder">udp/</span>      <span class="h">ReliableUdpChannel</span>.h       <span class="comment">可靠 UDP (打洞数据面)</span>
+│  └─ <span class="folder">src/</span>                                <span class="comment">实现 (与 include 同域)</span>
+│
+├─ <span class="folder">app/</span>                                   <span class="comment">业务逻辑层 — 角色逻辑，闭源</span>
+│  ├─ <span class="folder">common/</span>
+│  │  ├─ <span class="h">Config</span>.h/.cpp                    <span class="comment">全局配置 — 公网IP/端口范围/限速/日志</span>
+│  │  └─ <span class="h">ProcessLog</span>.h/.cpp                <span class="comment">进程事件日志 (环形缓冲 + 文件输出)</span>
+│  ├─ <span class="folder">relay/</span>
+│  │  ├─ <span class="h">RelayApp</span>.h/.cpp                 <span class="comment">中继主程序 (组装 + 主循环 + HTTP 线程)</span>
+│  │  ├─ <span class="h">RelayServer</span>.h/.cpp              <span class="comment">中继核心 (自持传输/隧道/房间表，处理接入与转发)</span>
+│  │  ├─ <span class="h">RoomRegistry</span>.h/.cpp             <span class="comment">房间表 (线程安全)</span>
+│  │  ├─ <span class="h">RelayHttpApi</span>.h/.cpp             <span class="comment">中继 REST API + 静态前端托管</span>
+│  │  ├─ <span class="h">RelayTypes</span>.h                    <span class="comment">中继数据结构</span>
+│  │  └─ <span class="folder">webview/</span>                        <span class="comment">旧单页源码 (已停用)</span>
+│  ├─ <span class="folder">host/</span>
+│  │  ├─ <span class="h">HostAgent</span>.h/.cpp                <span class="comment">房主端 (控制连接 + 数据隧道)</span>
+│  │  ├─ <span class="h">PrewarmPool</span>.h/.cpp              <span class="comment">预热隧道池</span>
+│  │  ├─ <span class="h">P2PController</span>.h/.cpp           <span class="comment">P2P 打洞 + 回退中继</span>
+│  │  ├─ <span class="h">HostHttpApi</span>.h/.cpp              <span class="comment">房主端本地 HTTP API (127.0.0.1:8081)</span>
+│  │  └─ <span class="h">P2PCoordinatorWinHttp</span>.h/.cpp   <span class="comment">P2P 协调服务器客户端 (winhttp)</span>
+│  ├─ <span class="folder">gui/</span>
+│  │  └─ <span class="cpp">main.cpp</span>                        <span class="comment">Win32 + WebView2 无边框窗口宿主</span>
+│  └─ <span class="cpp">main.cpp</span>                            <span class="comment">CLI 入口 (--relay / --host)</span>
+│
+├─ <span class="folder">frontend/</span>                               <span class="comment">前端 — Vue 3 + TypeScript + Vite (闭源)</span>
+│  ├─ <span class="folder">src/</span>
+│  │  ├─ <span class="folder">api/</span>                             <span class="comment">后端 REST 封装 (relay / host / p2p)</span>
+│  │  ├─ <span class="folder">stores/</span>                          <span class="comment">Pinia 状态 (relay/host/rooms/p2p/logs/theme/device/ui)</span>
+│  │  ├─ <span class="folder">pollers/</span>                         <span class="comment">定时轮询 (1s 计时 / 2s 日志 / 5s 状态)</span>
+│  │  ├─ <span class="folder">router/</span>                          <span class="comment">hash 路由 (联机 / 云盘 / 工具 / 远控 / 控制台)</span>
+│  │  ├─ <span class="folder">views/</span>                           <span class="comment">页面视图</span>
+│  │  ├─ <span class="folder">components/</span>                      <span class="comment">标题栏 / 顶部导航 / 侧栏 / Toast</span>
+│  │  ├─ <span class="folder">bridge/</span>                          <span class="comment">WebView2 ↔ 宿主 JS 桥</span>
+│  │  ├─ <span class="folder">styles/</span>                          <span class="comment">设计 token + 基础样式</span>
+│  │  └─ <span class="folder">utils/</span>                           <span class="comment">格式化 / IP 工具</span>
+│  ├─ <span class="folder">public/</span>                              <span class="comment">静态资源 (bg.jpg / Icon.png / TROUBLESHOOTING.md)</span>
+│  └─ <span class="folder">dist/</span>                                <span class="comment">构建产物 (复制到 webview/)</span>
+│
+├─ <span class="folder">third_party/</span>                           <span class="comment">已集成第三方库</span>
+│  ├─ <span class="folder">httplib/</span>         httplib.h           <span class="comment">cpp-httplib HTTP 服务器 (双端共用)</span>
+│  ├─ <span class="folder">nlohmann_json/</span>  json.hpp            <span class="comment">nlohmann/json 序列化</span>
+│  └─ <span class="folder">openssl/</span>         include/ + lib/ + bin/  <span class="comment">OpenSSL 4.x (libssl + libcrypto + DLL)</span>
+│
+├─ <span class="folder">webview2-sdk/</span>                          <span class="comment">Microsoft Edge WebView2 SDK</span>
+│
+├─ <span class="folder">tools/</span>                                 <span class="comment">开发工具（不进产物）</span>
+│  ├─ build.ps1                            <span class="comment">一键构建三个工程</span>
+│  ├─ run_smoke.ps1                        <span class="comment">端到端冒烟测试</span>
+│  ├─ <span class="folder">smoke/</span>                              <span class="comment">假 MC + 真中继/房主 + 裸 TCP 玩家</span>
+│  ├─ p2p_fallback_check.sh                <span class="comment">P2P 回退中继的本地验证</span>
+│  └─ gitgraph.py                          <span class="comment">提交历史 → 本地网页</span>
+│
+├─ <span class="folder">docs/</span>                                  <span class="comment">设计文档</span>
+│  ├─ DESIGN.md                               <span class="comment">架构、取舍、构建与验证</span>
+│  ├─ Document.md                             <span class="comment">旧版详细架构文档 (已过时)</span>
+│  ├─ protocol.md                             <span class="comment">控制帧协议规范</span>
+│  ├─ rest-api.md                             <span class="comment">REST API 手册</span>
+│  ├─ TROUBLESHOOTING.md                      <span class="comment">排查手册</span>
+│  └─ CHANGELOG.md                            <span class="comment">开发日志</span>
+│
+├─ <span class="h">LICENSE</span> / <span class="h">NOTICE</span>                           <span class="comment">开源协议 (MIT) 与授权范围 / 第三方声明</span>
+├─ sync_public.sh                             <span class="comment">把开源部分同步到 public 分支</span>
+│
+└─ <span class="folder">SVG/</span>                                  <span class="comment">架构图 / 接口蓝图（本地 HTML）</span>
+   ├─ 项目结构骨架.html                        <span class="comment">项目目录结构 (当前文件)</span>
+   ├─ 引擎架构图.html                           <span class="comment">宏观分层图</span>
+   ├─ 引擎接口蓝图.html                         <span class="comment">模块接口 + 调用关系</span>
+   └─ 前端接口蓝图.html                         <span class="comment">前端 ↔ REST API</span>
+</pre>
 </body>
 </html>

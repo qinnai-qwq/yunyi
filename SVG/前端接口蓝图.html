@@ -3,303 +3,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light only">
-<title>云驿 前端接口蓝图</title>
+<title>云驿 前端接口蓝图 (v1.3.0)</title>
 <style>
   html, body { background:#1a1a2e; margin:0; padding:16px; color-scheme:light only; }
   svg { width:100%; height:auto; display:block; }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 1600 1350" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1600 1140" xmlns="http://www.w3.org/2000/svg">
 
   <defs>
     <marker id="aGet"  markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#6faa6f"/></marker>
     <marker id="aPost" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#e8b23d"/></marker>
     <marker id="aDel"  markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#e05555"/></marker>
     <marker id="aPoll" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#5a8ec0"/></marker>
-    <marker id="aEvt"  markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#cc88cc"/></marker>
     <filter id="sh"><feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/></filter>
   </defs>
 
   <!-- ===== 标题 ===== -->
-  <text x="800" y="28" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 前端接口蓝图</text>
-  <text x="800" y="48" font-size="12" fill="#888888" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">WebUI (yunyi.html) ↔ 后端 REST API 调用全景 (双角色: relay/host)　|　GET=绿　POST=橙　DELETE=红　轮询=蓝</text>
+  <text x="800" y="28" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 前端接口蓝图 v1.3.0</text>
+  <text x="800" y="48" font-size="12" fill="#888888" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">frontend/（Vue 3 + TypeScript + Vite）↔ REST API（中继 :8080 / 房主端 :8081）　|　GET=绿　POST=橙　DELETE=红　轮询=蓝　2026-12-18</text>
 
   <!-- ============================================================ -->
   <!--  LAYER 0: 前端 UI 视图层                                       -->
   <!-- ============================================================ -->
 
-  <!-- WebUI 主窗口 -->
   <rect x="50" y="70" width="300" height="110" rx="10" fill="#2d2d44" stroke="#6f6faa" stroke-width="2" filter="url(#sh)"/>
-  <text x="200" y="96" font-size="16" font-weight="bold" fill="#bbbbff" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 WebUI</text>
-  <text x="200" y="115" font-size="11" fill="#888899" text-anchor="middle" font-family="Consolas,monospace">yunyi.html · 单文件 SPA</text>
-  <text x="200" y="135" font-size="10" fill="#666677" text-anchor="middle" font-family="Consolas,monospace">标题栏 · 侧栏导航 · 4 主视图 + 弹窗（v1.2.0 新增 P2P/问题解决）</text>
-  <text x="200" y="155" font-size="10" fill="#666677" text-anchor="middle" font-family="Consolas,monospace">每 5s 轮询 stats + rooms · P2P 状态轮询</text>
+  <text x="200" y="94" font-size="15" font-weight="bold" fill="#bbbbff" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 WebUI · Vue 3 SPA</text>
+  <text x="200" y="112" font-size="10" fill="#888899" text-anchor="middle" font-family="Consolas,monospace">frontend/ → Vite 构建 → webview/</text>
+  <text x="200" y="129" font-size="10" fill="#666677" text-anchor="middle" font-family="Consolas,monospace">顶部模块导航（联机 / 云盘 / 工具 / 远控 / 控制台）</text>
+  <text x="200" y="145" font-size="10" fill="#666677" text-anchor="middle" font-family="Consolas,monospace">hash 路由 · Pinia 状态 · 标题栏 / 侧栏 / Toast</text>
+  <text x="200" y="161" font-size="10" fill="#666677" text-anchor="middle" font-family="Consolas,monospace">浏览器或 WebView2 内均可打开</text>
 
-  <!-- 四个视图 -->
+  <!-- 视图 -->
   <rect x="50" y="210" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
   <text x="117" y="230" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">主页</text>
-  <text x="117" y="248" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">仪表盘 + 日志</text>
+  <text x="117" y="248" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">设备信息 + 日志</text>
 
   <rect x="215" y="210" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
   <text x="282" y="230" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">中继服务器</text>
-  <text x="282" y="248" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">KPI + 端口池</text>
+  <text x="282" y="248" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">状态 / 端口池</text>
 
   <rect x="50" y="275" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
   <text x="117" y="295" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间管理</text>
-  <text x="117" y="313" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">CRUD + 详情</text>
+  <text x="117" y="313" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">列表 / 创建房间</text>
 
   <rect x="215" y="275" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
-  <text x="282" y="295" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">设置</text>
-  <text x="282" y="313" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">只读配置</text>
+  <text x="282" y="295" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间详情</text>
+  <text x="282" y="313" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">玩家 / 信息 / 隧道</text>
+
+  <rect x="50" y="340" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
+  <text x="117" y="360" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">P2P 直连</text>
+  <text x="117" y="378" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">房主 / 玩家两角色</text>
+
+  <rect x="215" y="340" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
+  <text x="282" y="360" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">设置</text>
+  <text x="282" y="378" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">主题 + 只读配置</text>
+
+  <rect x="215" y="405" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
+  <text x="282" y="425" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">排查 / 更多</text>
+  <text x="282" y="443" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">md 预览 / 入口</text>
+
+  <rect x="50" y="405" width="135" height="50" rx="6" fill="#2a2a3a" stroke="#6f6faa" stroke-width="1.2" filter="url(#sh)"/>
+  <text x="117" y="425" font-size="11" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">占位页</text>
+  <text x="117" y="443" font-size="9" fill="#777788" text-anchor="middle" font-family="Consolas,monospace">部署 / 教程 / 云盘等</text>
 
   <!-- 弹窗 -->
-  <rect x="132" y="340" width="136" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1" stroke-dasharray="4,2"/>
-  <text x="200" y="359" font-size="10" fill="#ccaa77" text-anchor="middle" font-family="Consolas,monospace">创建房间弹窗</text>
-
-  <!-- v1.2.0 新增视图标注 -->
-  <text x="200" y="390" font-size="9" fill="#779988" text-anchor="middle" font-family="Consolas,monospace">v1.2.0 新增视图: P2P 直连(NAT 打洞) · 问题解决(md 预览)</text>
+  <rect x="132" y="472" width="136" height="28" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1" stroke-dasharray="4,2"/>
+  <text x="200" y="490" font-size="10" fill="#ccaa77" text-anchor="middle" font-family="Consolas,monospace">创建房间弹窗</text>
 
   <!-- ============================================================ -->
   <!--  LAYER 1: API 调用层                                          -->
   <!-- ============================================================ -->
 
-  <!-- API Base -->
-  <rect x="480" y="70" width="320" height="30" rx="5" fill="#1a2a1a" stroke="#447744" stroke-width="1"/>
-  <text x="640" y="90" font-size="12" fill="#88cc88" text-anchor="middle" font-family="Consolas,monospace">API_BASE = http://127.0.0.1:8080/api/v1</text>
+  <rect x="430" y="70" width="440" height="48" rx="5" fill="#1a2a1a" stroke="#447744" stroke-width="1"/>
+  <text x="650" y="90" font-size="11" fill="#88cc88" text-anchor="middle" font-family="Consolas,monospace">RELAY_BASE = /api/v1（同源 :8080；dev 走 Vite 代理 /__relay）</text>
+  <text x="650" y="107" font-size="11" fill="#88cc88" text-anchor="middle" font-family="Consolas,monospace">HOST_BASE = http://127.0.0.1:8081/api/v1（dev 代理 /__host）</text>
 
-  <!-- GET /stats -->
-  <rect x="480" y="120" width="320" height="42" rx="6" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="139" font-size="12" font-weight="bold" fill="#6faa6f" font-family="Consolas,monospace">GET</text>
-  <text x="540" y="139" font-size="12" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/stats</text>
-  <text x="500" y="155" font-size="9" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ EngineStats { uptime, rooms, tunnels, bytesRelayed … }</text>
+  <rect x="430" y="126" width="440" height="44" rx="5" fill="#1a2a1a" stroke="#447744" stroke-width="1"/>
+  <text x="650" y="145" font-size="11" fill="#88cc88" text-anchor="middle" font-family="Consolas,monospace">api/http.ts：request&lt;T&gt;() · ApiError(status, message)</text>
+  <text x="650" y="161" font-size="10" fill="#669966" text-anchor="middle" font-family="Consolas,monospace">relayGet / relayPost / relayDelete · hostGet / hostPost</text>
 
-  <!-- GET /rooms -->
-  <rect x="480" y="175" width="320" height="42" rx="6" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="194" font-size="12" font-weight="bold" fill="#6faa6f" font-family="Consolas,monospace">GET</text>
-  <text x="540" y="194" font-size="12" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/rooms</text>
-  <text x="500" y="210" font-size="9" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ { rooms: [ RoomInfo … ], total }</text>
+  <!-- 中继端 API 列 -->
+  <text x="430" y="194" font-size="11" font-weight="bold" fill="#6faa6f" font-family="PingFang SC,Microsoft YaHei,sans-serif">中继端 API（RelayHttpApi · :8080）</text>
 
-  <!-- GET /rooms/:id -->
-  <rect x="480" y="230" width="320" height="42" rx="6" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="249" font-size="12" font-weight="bold" fill="#6faa6f" font-family="Consolas,monospace">GET</text>
-  <text x="540" y="249" font-size="12" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/rooms/{roomId}</text>
-  <text x="500" y="265" font-size="9" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ 单个房间详情（含玩家列表）</text>
+  <rect x="430" y="204" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="217" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="475" y="217" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/stats</text>
+  <text x="440" y="229" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">RelayStats（8 字段 + openSockets）</text>
 
-  <!-- GET /rooms/:id/players -->
-  <rect x="480" y="285" width="320" height="42" rx="6" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="304" font-size="12" font-weight="bold" fill="#6faa6f" font-family="Consolas,monospace">GET</text>
-  <text x="540" y="304" font-size="12" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/rooms/{roomId}/players</text>
-  <text x="500" y="320" font-size="9" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ [ PlayerInfo { id, bytesSent, bytesRecv … } ]</text>
+  <rect x="430" y="239" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="252" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="475" y="252" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/config</text>
+  <text x="440" y="264" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">RelayConfig（端口池 / 限速配置等）</text>
 
-  <!-- GET /config -->
-  <rect x="480" y="340" width="320" height="42" rx="6" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="359" font-size="12" font-weight="bold" fill="#6faa6f" font-family="Consolas,monospace">GET</text>
-  <text x="540" y="359" font-size="12" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/config</text>
-  <text x="500" y="375" font-size="9" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ { role, publicIp, hostAddress, portPool, heartbeatMs … }</text>
+  <rect x="430" y="274" width="210" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="440" y="287" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="475" y="287" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/config</text>
+  <text x="440" y="299" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ publicIp } → 更新中继公网 IP</text>
 
-  <!-- POST /rooms -->
-  <rect x="480" y="400" width="320" height="42" rx="6" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="419" font-size="12" font-weight="bold" fill="#e8b23d" font-family="Consolas,monospace">POST</text>
-  <text x="545" y="419" font-size="12" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/rooms</text>
-  <text x="500" y="435" font-size="9" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ roomName, localMcPort } → RoomResult { connectionCode … }</text>
+  <rect x="430" y="309" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="322" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="475" y="322" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/rooms</text>
+  <text x="440" y="334" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ rooms: RoomInfo[], total }</text>
 
-  <!-- DELETE /rooms/:id -->
-  <rect x="480" y="455" width="320" height="42" rx="6" fill="#3a1a1a" stroke="#e05555" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="500" y="474" font-size="12" font-weight="bold" fill="#e05555" font-family="Consolas,monospace">DELETE</text>
-  <text x="555" y="474" font-size="12" fill="#dd8888" font-family="Consolas,monospace">/api/v1/rooms/{roomId}</text>
-  <text x="500" y="490" font-size="9" fill="#994444" font-family="PingFang SC,Microsoft YaHei,sans-serif">→ { roomId, status: "closed" }  关闭房间 · 回收端口</text>
+  <rect x="430" y="344" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="357" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="473" y="357" font-size="9" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/rooms/{id}/players</text>
+  <text x="440" y="369" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ roomId, players: PlayerInfo[] }</text>
 
-  <!-- ===== UI → API 调用线 ===== -->
+  <rect x="430" y="379" width="210" height="30" rx="4" fill="#3a1a1a" stroke="#e05555" stroke-width="1.2"/>
+  <text x="440" y="392" font-size="10" fill="#e05555" font-weight="bold" font-family="Consolas,monospace">DELETE</text>
+  <text x="480" y="392" font-size="10" fill="#dd8888" font-family="Consolas,monospace">/api/v1/rooms/{id}</text>
+  <text x="440" y="404" font-size="8" fill="#994444" font-family="PingFang SC,Microsoft YaHei,sans-serif">关闭房间 · 回收端口 → { roomId, status }</text>
 
-  <!-- 主页/中继 → GET /stats (绿线) -->
-  <line x1="350" y1="125" x2="478" y2="141" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
-  <line x1="350" y1="235" x2="478" y2="141" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <rect x="430" y="414" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="427" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="475" y="427" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/logs</text>
+  <text x="440" y="439" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ logs: [{ time, msg }] } 环形缓冲</text>
 
-  <!-- 主页/中继 → GET /rooms -->
-  <line x1="350" y1="125" x2="478" y2="196" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <rect x="430" y="449" width="210" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="440" y="462" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="475" y="462" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/ping</text>
+  <text x="440" y="474" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">握手：status / role / version / protocol</text>
 
-  <!-- 房间管理 → GET /rooms (查询) -->
-  <line x1="185" y1="275" x2="478" y2="196" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <!-- 房主端 API 列 -->
+  <text x="650" y="194" font-size="11" font-weight="bold" fill="#5a8ec0" font-family="PingFang SC,Microsoft YaHei,sans-serif">房主端 API（HostHttpApi :8081）</text>
 
-  <!-- 房间详情 → GET /rooms/:id + GET /players -->
-  <line x1="282" y1="300" x2="478" y2="251" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
-  <line x1="282" y1="300" x2="478" y2="306" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <rect x="650" y="204" width="220" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="660" y="217" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="695" y="217" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/host/status</text>
+  <text x="660" y="229" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">HostStatus { connected, state, relayIp … }</text>
 
-  <!-- 设置 → GET /config -->
-  <line x1="282" y1="300" x2="478" y2="361" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <rect x="650" y="239" width="220" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="660" y="252" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="695" y="252" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/host/rooms</text>
+  <text x="660" y="264" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ rooms: HostRoom[], total }</text>
 
-  <!-- 创建房间弹窗 → POST /rooms -->
-  <line x1="200" y1="355" x2="478" y2="421" stroke="#e8b23d" stroke-width="1.5" marker-end="url(#aPost)"/>
+  <rect x="650" y="274" width="220" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="660" y="287" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="695" y="287" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/rooms</text>
+  <text x="660" y="299" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ roomName, localMcPort, relayIp } → 201</text>
 
-  <!-- 关闭/删除 → DELETE /rooms/:id -->
-  <line x1="200" y1="300" x2="478" y2="476" stroke="#e05555" stroke-width="1.5" marker-end="url(#aDel)"/>
+  <rect x="650" y="309" width="220" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="660" y="322" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="695" y="322" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/ping · /config</text>
+  <text x="660" y="334" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">角色 + 房主端配置</text>
 
-  <!-- 轮询标注 -->
-  <rect x="480" y="515" width="320" height="22" rx="4" fill="#1a2a3a" stroke="#5a8ec0" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="640" y="531" font-size="10" fill="#77aacc" text-anchor="middle" font-family="Consolas,monospace">⏱ 每 5s 轮询: GET /stats + GET /rooms</text>
+  <rect x="650" y="344" width="220" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="660" y="357" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="695" y="357" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/logs</text>
+  <text x="660" y="369" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ logs: [{ time, msg }] }</text>
+
+  <rect x="650" y="379" width="220" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="660" y="392" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="695" y="392" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/host/connect</text>
+  <text x="660" y="404" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ relayIp, controlPort } → 连接中继</text>
+
+  <rect x="650" y="414" width="220" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="660" y="427" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="695" y="427" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/host/disconnect</text>
+  <text x="660" y="439" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">断开中继连接</text>
+
+  <rect x="650" y="449" width="220" height="30" rx="4" fill="#1a2a1a" stroke="#6faa6f" stroke-width="1.2"/>
+  <text x="660" y="462" font-size="10" fill="#6faa6f" font-weight="bold" font-family="Consolas,monospace">GET</text>
+  <text x="695" y="462" font-size="10" fill="#aaddaa" font-family="Consolas,monospace">/api/v1/p2p/status</text>
+  <text x="660" y="474" font-size="8" fill="#558855" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ state, candidateIp/Port, relayCode }</text>
+
+  <rect x="650" y="484" width="220" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="660" y="497" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="695" y="497" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/p2p/start</text>
+  <text x="660" y="509" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">{ roomId, isHost, localMcPort, fallback* }</text>
+
+  <rect x="650" y="519" width="220" height="30" rx="4" fill="#3a2a1a" stroke="#e8b23d" stroke-width="1.2"/>
+  <text x="660" y="532" font-size="10" fill="#e8b23d" font-weight="bold" font-family="Consolas,monospace">POST</text>
+  <text x="695" y="532" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">/api/v1/p2p/stop</text>
+  <text x="660" y="544" font-size="8" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">停止打洞 / 轮询线程 / 回退连接</text>
+
+  <!-- UI → API → 后端 箭头 -->
+  <line x1="352" y1="140" x2="428" y2="140" stroke="#6faa6f" stroke-width="1.5" marker-end="url(#aGet)"/>
+  <text x="390" y="133" font-size="8" fill="#88cc88" text-anchor="middle" font-family="Consolas,monospace">fetch</text>
+  <line x1="872" y1="140" x2="898" y2="140" stroke="#e8b23d" stroke-width="1.5" marker-end="url(#aPost)"/>
+  <text x="885" y="133" font-size="8" fill="#ccaa77" text-anchor="middle" font-family="Consolas,monospace">HTTP</text>
 
   <!-- ============================================================ -->
-  <!--  LAYER 2: 数据流向 → 渲染                                      -->
+  <!--  Pinia / Pollers / Bridge                                      -->
   <!-- ============================================================ -->
 
-  <rect x="50" y="420" width="300" height="70" rx="10" fill="#2d2d44" stroke="#aaaacc" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="200" y="445" font-size="14" font-weight="bold" fill="#ccccdd" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">数据层 (内存)</text>
-  <text x="200" y="465" font-size="10" fill="#888899" text-anchor="middle" font-family="Consolas,monospace">engineStats  ·  rooms (Map)  ·  eventLog[]</text>
-  <text x="200" y="481" font-size="10" fill="#888899" text-anchor="middle" font-family="Consolas,monospace">CONFIG  ·  relayRunning  ·  menuCounter</text>
+  <rect x="50" y="580" width="400" height="130" rx="10" fill="#222233" stroke="#444466" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="250" y="602" font-size="13" font-weight="bold" fill="#aaaacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">Pinia 状态（frontend/src/stores/）</text>
+  <line x1="65" y1="611" x2="435" y2="611" stroke="#333344" stroke-width="0.5"/>
+  <text x="68" y="630" font-size="10" fill="#9999bb" font-family="Consolas,monospace">ui（模块 / 侧栏 / Toast） · logs（日志环形 + 游标）</text>
+  <text x="68" y="648" font-size="10" fill="#9999bb" font-family="Consolas,monospace">device（CPU / 内存 / 磁盘，来自 GUI 注入）</text>
+  <text x="68" y="666" font-size="10" fill="#9999bb" font-family="Consolas,monospace">theme（yunyi_theme_v1 持久化） · p2p（状态 + 可取消轮询）</text>
+  <text x="68" y="684" font-size="10" fill="#9999bb" font-family="Consolas,monospace">relay（stats / config / uptime 本地插值）</text>
+  <text x="68" y="702" font-size="10" fill="#9999bb" font-family="Consolas,monospace">host（8081 可达 / 连接状态） · rooms（列表 + 详情玩家）</text>
 
-  <!-- API → 数据层 -->
-  <line x1="480" y1="420" x2="352" y2="455" stroke="#aaaacc" stroke-width="1.5" marker-end="url(#aEvt)"/>
+  <rect x="470" y="580" width="400" height="130" rx="10" fill="#1a2a3a" stroke="#5a8ec0" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="670" y="602" font-size="13" font-weight="bold" fill="#77aacc" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">定时轮询（pollers/index.ts）</text>
+  <line x1="485" y1="611" x2="855" y2="611" stroke="#2a3a4a" stroke-width="0.5"/>
+  <text x="488" y="630" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">1s  relay.tick() —— 本地运行时长插值，不发请求</text>
+  <text x="488" y="648" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">2s  relayApi.logs() → logs.ingestBackend（in-flight 防重入）</text>
+  <text x="488" y="666" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">5s  syncAll()：relay stats+config → host.refresh()</text>
+  <text x="488" y="684" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">      → rooms.refreshRooms(host.connected) → 详情玩家</text>
+  <text x="488" y="702" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">启动时立即跑一次 syncAll()；失败保留上次数据</text>
 
-  <!-- 数据层 → 渲染 -->
-  <rect x="50" y="520" width="300" height="55" rx="10" fill="#2d2d44" stroke="#aaaacc" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="200" y="542" font-size="14" font-weight="bold" fill="#ccccdd" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">渲染引擎 renderAll()</text>
-  <text x="200" y="562" font-size="10" fill="#888899" text-anchor="middle" font-family="Consolas,monospace">renderHomeStats · renderRelayKPI · renderRoomGrid …</text>
-
-  <line x1="200" y1="490" x2="200" y2="518" stroke="#cc88cc" stroke-width="1.5" marker-end="url(#aEvt)"/>
+  <rect x="50" y="726" width="820" height="64" rx="8" fill="#222233" stroke="#444466" stroke-width="1.2"/>
+  <text x="66" y="746" font-size="11" font-weight="bold" fill="#aaaacc" font-family="PingFang SC,Microsoft YaHei,sans-serif">WebView2 桥（bridge/webview.ts）与工具</text>
+  <text x="66" y="763" font-size="9.5" fill="#9999bb" font-family="Consolas,monospace">postToShell('drag' | 'minimize' | 'close') · isWebView() · ?email= → 标题栏 user-tag</text>
+  <text x="66" y="779" font-size="9.5" fill="#9999bb" font-family="Consolas,monospace">window.onDeviceInfo / window.onDeviceUsage（GUI 每 3s 注入）→ device store　·　#net-dot / #net-status → 标题栏连接状态</text>
 
   <!-- ============================================================ -->
-  <!--  LAYER 3: 后端服务                                            -->
+  <!--  LAYER 3: 后端服务                                              -->
   <!-- ============================================================ -->
 
-  <rect x="880" y="70" width="360" height="240" rx="12" fill="#2a2010" stroke="#e8b23d" stroke-width="2" filter="url(#sh)"/>
-  <text x="1060" y="98" font-size="16" font-weight="bold" fill="#e8b23d" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">后端: HttpApiRouter</text>
-  <line x1="895" y1="107" x2="1225" y2="107" stroke="#443322" stroke-width="0.5"/>
+  <rect x="900" y="70" width="350" height="250" rx="12" fill="#2a2010" stroke="#e8b23d" stroke-width="2" filter="url(#sh)"/>
+  <text x="1075" y="98" font-size="15" font-weight="bold" fill="#e8b23d" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">后端① RelayHttpApi（:8080）</text>
+  <line x1="915" y1="107" x2="1235" y2="107" stroke="#443322" stroke-width="0.5"/>
+  <text x="920" y="128" font-size="11" fill="#ddcc88" font-family="PingFang SC,Microsoft YaHei,sans-serif">cpp-httplib HTTP 服务器 · CORS · OPTIONS 204</text>
+  <text x="920" y="148" font-size="10" fill="#998844" font-family="Consolas,monospace">svr.Get("/api/v1/rooms", …)</text>
+  <text x="920" y="165" font-size="10" fill="#998844" font-family="Consolas,monospace">svr.Post("/api/v1/rooms", …)</text>
+  <text x="920" y="182" font-size="10" fill="#998844" font-family="Consolas,monospace">svr.Delete("/api/v1/rooms/:id", …)</text>
+  <text x="920" y="199" font-size="10" fill="#998844" font-family="Consolas,monospace">svr.Get("/api/v1/stats", …) · /config · /logs</text>
+  <text x="920" y="216" font-size="10" fill="#998844" font-family="Consolas,monospace">svr.Get("/api/v1/ping", …)</text>
+  <text x="920" y="238" font-size="11" fill="#ddcc88" font-family="PingFang SC,Microsoft YaHei,sans-serif">静态托管：</text>
+  <text x="920" y="256" font-size="10" fill="#998844" font-family="Consolas,monospace">/app/ → webview/（frontend/dist 构建产物）</text>
+  <text x="920" y="273" font-size="10" fill="#998844" font-family="Consolas,monospace">GET / → 302 /app/（保留 query）</text>
+  <text x="920" y="293" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">↓ 调用 RelayServer</text>
+  <text x="920" y="309" font-size="9" fill="#776644" font-family="PingFang SC,Microsoft YaHei,sans-serif">静态文件不存在时返回 /api/ JSON 404，其余 404 纯文本</text>
 
-  <text x="900" y="130" font-size="11" fill="#ddcc88" font-family="PingFang SC,Microsoft YaHei,sans-serif">cpp-httplib HTTP 服务器</text>
-  <text x="900" y="150" font-size="10" fill="#998844" font-family="Consolas,monospace">svr-&gt;Get("/api/v1/rooms", …)</text>
-  <text x="900" y="168" font-size="10" fill="#998844" font-family="Consolas,monospace">svr-&gt;Post("/api/v1/rooms", …)</text>
-  <text x="900" y="186" font-size="10" fill="#998844" font-family="Consolas,monospace">svr-&gt;Delete("/api/v1/rooms/:id", …)</text>
-  <text x="900" y="204" font-size="10" fill="#998844" font-family="Consolas,monospace">svr-&gt;Get("/api/v1/stats", …)</text>
-  <text x="900" y="222" font-size="10" fill="#998844" font-family="Consolas,monospace">svr-&gt;Get("/api/v1/config", …)</text>
+  <rect x="900" y="340" width="350" height="160" rx="10" fill="#2a2010" stroke="#e8b23d" stroke-width="2" filter="url(#sh)"/>
+  <text x="1075" y="366" font-size="14" font-weight="bold" fill="#e8b23d" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">RelayServer · RoomRegistry</text>
+  <line x1="915" y1="375" x2="1235" y2="375" stroke="#443322" stroke-width="0.5"/>
+  <text x="920" y="396" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">createRoom() · listRooms() · getRoomInfo()</text>
+  <text x="920" y="414" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">getRoomPlayers() · forceCloseRoom() · getStats()</text>
+  <text x="920" y="432" font-size="10" fill="#ddcc88" font-family="Consolas,monospace">setPublicIp() · closeStaleRooms() · touchRoomHeartbeat()</text>
+  <text x="920" y="454" font-size="10" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">内部：TransportCore(IOCP) · TunnelManager</text>
+  <text x="920" y="470" font-size="10" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">PortPool · FrameDispatcher · ProcessLog</text>
+  <text x="920" y="486" font-size="10" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">Socket 数据直接来自 engine/（Engine.lib）</text>
 
-  <text x="900" y="250" font-size="11" fill="#ddcc88" font-family="PingFang SC,Microsoft YaHei,sans-serif">nlohmann::json 序列化/反序列化</text>
-  <text x="900" y="270" font-size="11" fill="#ddcc88" font-family="PingFang SC,Microsoft YaHei,sans-serif">↓ 调用 Director 引擎接口</text>
+  <rect x="900" y="520" width="350" height="200" rx="12" fill="#2a2010" stroke="#5a8ec0" stroke-width="2" filter="url(#sh)"/>
+  <text x="1075" y="548" font-size="15" font-weight="bold" fill="#5a8ec0" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">后端② HostHttpApi（127.0.0.1:8081）</text>
+  <line x1="915" y1="557" x2="1235" y2="557" stroke="#223344" stroke-width="0.5"/>
+  <text x="920" y="578" font-size="11" fill="#88bbdd" font-family="PingFang SC,Microsoft YaHei,sans-serif">仅监听本机 · CORS · 同样托管 /app/</text>
+  <text x="920" y="598" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Get("/api/v1/host/status", …)</text>
+  <text x="920" y="615" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Get("/api/v1/host/rooms", …)</text>
+  <text x="920" y="632" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Post("/api/v1/rooms", …)  ← REGISTER 异步等待</text>
+  <text x="920" y="649" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Post("/api/v1/host/connect", …) · /disconnect</text>
+  <text x="920" y="666" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Post("/api/v1/p2p/start", …) · /stop</text>
+  <text x="920" y="683" font-size="10" fill="#778899" font-family="Consolas,monospace">svr.Get("/api/v1/p2p/status", …) · /logs · /ping</text>
+  <text x="920" y="704" font-size="11" fill="#88bbdd" font-family="Consolas,monospace">↓ 调用 HostAgent / P2PController</text>
 
-  <!-- API → 后端线 -->
-  <line x1="800" y1="200" x2="878" y2="200" stroke="#e8b23d" stroke-width="2" marker-end="url(#aPost)"/>
-
-  <!-- Director -->
-  <rect x="880" y="340" width="360" height="200" rx="10" fill="#2a2010" stroke="#e8b23d" stroke-width="3" filter="url(#sh)"/>
-  <text x="1060" y="368" font-size="16" font-weight="bold" fill="#e8b23d" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">Director · 引擎唯一门面</text>
-  <line x1="895" y1="377" x2="1225" y2="377" stroke="#443322" stroke-width="0.5"/>
-
-  <text x="900" y="400" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ instance() · init() · shutdown()</text>
-  <text x="900" y="420" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ startRelayService() · connectToRelay()</text>
-  <text x="900" y="440" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ createRoom() · closeRoom() · forceCloseRoom()</text>
-  <text x="900" y="460" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ listRooms() · getRoomInfo() · getRoomPlayers()</text>
-  <text x="900" y="480" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ getStats() · getLastError()</text>
-  <text x="900" y="498" font-size="11" fill="#ddcc88" font-family="Consolas,monospace">▲ touchRoomHeartbeat() · findRoomByControlSession()</text>
-  <text x="900" y="518" font-size="10" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">↓ 内部调度: Session · Scheduler · TunnelManager</text>
-  <text x="900" y="536" font-size="10" fill="#998844" font-family="PingFang SC,Microsoft YaHei,sans-serif">   TransportCore(IOCP+Keepalive) · TlsPskContext(OpenSSL)</text>
-
-  <line x1="1060" y1="310" x2="1060" y2="338" stroke="#e8b23d" stroke-width="2" marker-end="url(#aPost)"/>
+  <rect x="900" y="740" width="350" height="160" rx="10" fill="#1a2a3a" stroke="#5a8ec0" stroke-width="2" filter="url(#sh)"/>
+  <text x="1075" y="766" font-size="14" font-weight="bold" fill="#5a8ec0" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">HostAgent · PrewarmPool · P2PController</text>
+  <line x1="915" y1="775" x2="1235" y2="775" stroke="#223344" stroke-width="0.5"/>
+  <text x="920" y="796" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">createRoom() → ControlChannel.registerRoomAsync()</text>
+  <text x="920" y="813" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">REGISTER → 中继 :40000 → REGISTER_ACK</text>
+  <text x="920" y="830" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">PrewarmPool：预热 2 条空 TLS 隧道（闲置 60s 重建）</text>
+  <text x="920" y="847" font-size="10" fill="#88bbdd" font-family="Consolas,monospace">P2PController：P2PTunnel → 协调服务 → 回退中继</text>
+  <text x="920" y="867" font-size="10" fill="#778899" font-family="PingFang SC,Microsoft YaHei,sans-serif">回调帧处理器：REGISTER_ACK / OPEN_STREAM /</text>
+  <text x="920" y="883" font-size="10" fill="#778899" font-family="PingFang SC,Microsoft YaHei,sans-serif">HEARTBEAT_ACK / ERROR　·　本地 MC 默认 25565</text>
 
   <!-- ============================================================ -->
   <!--  右侧: 调用逻辑速查                                           -->
   <!-- ============================================================ -->
 
-  <rect x="1280" y="70" width="290" height="880" rx="6" fill="#1a1a2e" stroke="#444466" stroke-width="1"/>
-  <text x="1425" y="95" font-size="14" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">前端 JS 调用逻辑</text>
+  <rect x="1270" y="70" width="310" height="1030" rx="6" fill="#1a1a2e" stroke="#444466" stroke-width="1"/>
+  <text x="1425" y="95" font-size="14" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">前端调用逻辑速查</text>
 
-  <text x="1295" y="125" font-size="11" font-weight="bold" fill="#e8b23d" font-family="PingFang SC,Microsoft YaHei,sans-serif">初始化流程</text>
-  <text x="1295" y="145" font-size="9" fill="#888888" font-family="Consolas,monospace">1. DOMContentLoaded</text>
-  <text x="1295" y="163" font-size="9" fill="#888888" font-family="Consolas,monospace">2. syncAll() = fetchStats + fetchRooms + fetchConfig</text>
-  <text x="1295" y="181" font-size="9" fill="#888888" font-family="Consolas,monospace">3. renderAll() → 所有视图初始渲染</text>
-  <text x="1295" y="199" font-size="9" fill="#888888" font-family="Consolas,monospace">4. setInterval(1000ms) → 更新运行时长</text>
-  <text x="1295" y="217" font-size="9" fill="#888888" font-family="Consolas,monospace">5. setInterval(5000ms) → syncAll + 重渲染</text>
+  <text x="1285" y="122" font-size="11" font-weight="bold" fill="#e8b23d" font-family="PingFang SC,Microsoft YaHei,sans-serif">初始化流程</text>
+  <text x="1285" y="140" font-size="9" fill="#888888" font-family="Consolas,monospace">1. main.ts：加载并应用主题 yunyi_theme_v1</text>
+  <text x="1285" y="156" font-size="9" fill="#888888" font-family="Consolas,monospace">2. createPinia() + hash router → 挂载 App</text>
+  <text x="1285" y="172" font-size="9" fill="#888888" font-family="Consolas,monospace">3. 注册 window.onDeviceInfo / onDeviceUsage</text>
+  <text x="1285" y="188" font-size="9" fill="#888888" font-family="Consolas,monospace">4. startPollers()：立即 syncAll + 启动定时器</text>
+  <text x="1285" y="204" font-size="9" fill="#888888" font-family="Consolas,monospace">5. TitleBar：?email= → user-tag，连接状态灯</text>
+  <text x="1285" y="220" font-size="9" fill="#888888" font-family="Consolas,monospace">6. WebView 内：postToShell 拖拽 / 最小化 / 关闭</text>
 
-  <text x="1295" y="255" font-size="11" font-weight="bold" fill="#e8b23d" font-family="PingFang SC,Microsoft YaHei,sans-serif">创建房间</text>
-  <text x="1295" y="275" font-size="9" fill="#888888" font-family="Consolas,monospace">openCreateRoomModal()</text>
-  <text x="1295" y="293" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 填写房间名 + MC端口 + 中继IP</text>
-  <text x="1295" y="311" font-size="9" fill="#888888" font-family="Consolas,monospace">→ relay: POST 本地 /api/v1/rooms</text>
-  <text x="1295" y="329" font-size="9" fill="#888888" font-family="Consolas,monospace">→ host: POST 本地 → REGISTER → ACK</text>
-  <text x="1295" y="347" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 返回 RoomResult { connectionCode }</text>
-  <text x="1295" y="365" font-size="9" fill="#888888" font-family="Consolas,monospace">→ rooms.set() + renderAll() + toast</text>
+  <text x="1285" y="250" font-size="11" font-weight="bold" fill="#5a8ec0" font-family="PingFang SC,Microsoft YaHei,sans-serif">轮询节奏</text>
+  <text x="1285" y="268" font-size="9" fill="#888888" font-family="Consolas,monospace">1s   relay.tick()（本地计时，不发请求）</text>
+  <text x="1285" y="284" font-size="9" fill="#888888" font-family="Consolas,monospace">2s   GET /api/v1/logs → logs.ingestBackend()</text>
+  <text x="1285" y="300" font-size="9" fill="#888888" font-family="Consolas,monospace">5s   syncAll()：stats+config → host.refresh()</text>
+  <text x="1285" y="316" font-size="9" fill="#888888" font-family="Consolas,monospace">       → rooms.refreshRooms(host.connected)</text>
+  <text x="1285" y="332" font-size="9" fill="#888888" font-family="Consolas,monospace">       → 详情页打开时 refreshPlayers()</text>
+  <text x="1285" y="348" font-size="9" fill="#888888" font-family="Consolas,monospace">失败保留旧数据；in-flight 标记防重入</text>
 
-  <text x="1295" y="385" font-size="11" font-weight="bold" fill="#6faa6f" font-family="PingFang SC,Microsoft YaHei,sans-serif">查看房间详情</text>
-  <text x="1295" y="405" font-size="9" fill="#888888" font-family="Consolas,monospace">showRoomDetail(roomId)</text>
-  <text x="1295" y="423" font-size="9" fill="#888888" font-family="Consolas,monospace">→ GET /api/v1/rooms/:id/players</text>
-  <text x="1295" y="441" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 渲染 玩家列表 / 房间信息 / 隧道 标签页</text>
+  <text x="1285" y="378" font-size="11" font-weight="bold" fill="#e8b23d" font-family="PingFang SC,Microsoft YaHei,sans-serif">创建房间</text>
+  <text x="1285" y="396" font-size="9" fill="#888888" font-family="Consolas,monospace">RoomsView 弹窗（房主端 8081 可达时）</text>
+  <text x="1285" y="412" font-size="9" fill="#888888" font-family="Consolas,monospace">→ rooms.createRoom() → POST :8081 /rooms</text>
+  <text x="1285" y="428" font-size="9" fill="#888888" font-family="Consolas,monospace">→ HostAgent REGISTER → REGISTER_ACK</text>
+  <text x="1285" y="444" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 201 { roomId, connectionCode, assignedPort }</text>
+  <text x="1285" y="460" font-size="9" fill="#888888" font-family="Consolas,monospace">→ toast + refreshRooms(true)</text>
 
-  <text x="1295" y="479" font-size="11" font-weight="bold" fill="#e05555" font-family="PingFang SC,Microsoft YaHei,sans-serif">关闭 / 强制关闭 / 删除</text>
-  <text x="1295" y="499" font-size="9" fill="#888888" font-family="Consolas,monospace">closeRoomById → DELETE /api/v1/rooms/:id</text>
-  <text x="1295" y="517" font-size="9" fill="#888888" font-family="Consolas,monospace">forceCloseRoomById → DELETE + 清空玩家</text>
-  <text x="1295" y="535" font-size="9" fill="#888888" font-family="Consolas,monospace">deleteRoomById → rooms.delete() 前端移除</text>
-  <text x="1295" y="553" font-size="9" fill="#888888" font-family="Consolas,monospace">startRoomById → status='waiting' 本地状态</text>
+  <text x="1285" y="490" font-size="11" font-weight="bold" fill="#6faa6f" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间列表数据源</text>
+  <text x="1285" y="508" font-size="9" fill="#888888" font-family="Consolas,monospace">host.connected 且 8081 可达：</text>
+  <text x="1285" y="524" font-size="9" fill="#888888" font-family="Consolas,monospace">  → GET :8081 /api/v1/host/rooms</text>
+  <text x="1285" y="540" font-size="9" fill="#888888" font-family="Consolas,monospace">否则 / 不可达且无缓存：</text>
+  <text x="1285" y="556" font-size="9" fill="#888888" font-family="Consolas,monospace">  → GET :8080 /api/v1/rooms</text>
+  <text x="1285" y="572" font-size="9" fill="#888888" font-family="Consolas,monospace">已有 host 房间时标 disconnected 保留</text>
+  <text x="1285" y="588" font-size="9" fill="#888888" font-family="Consolas,monospace">详情玩家统一 GET :8080 /rooms/{id}/players</text>
 
-  <text x="1295" y="591" font-size="11" font-weight="bold" fill="#5a8ec0" font-family="PingFang SC,Microsoft YaHei,sans-serif">数据流方向</text>
-  <text x="1295" y="611" font-size="9" fill="#888888" font-family="Consolas,monospace">后端 → fetch → 内存(engineStats/rooms)</text>
-  <text x="1295" y="629" font-size="9" fill="#888888" font-family="Consolas,monospace">内存 → renderAll → DOM 更新</text>
-  <text x="1295" y="647" font-size="9" fill="#888888" font-family="Consolas,monospace">用户操作 → API 调用 → 后端处理 →</text>
-  <text x="1295" y="665" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 下次轮询自动同步最新状态</text>
+  <text x="1285" y="618" font-size="11" font-weight="bold" fill="#e05555" font-family="PingFang SC,Microsoft YaHei,sans-serif">删除 / 关闭房间</text>
+  <text x="1285" y="636" font-size="9" fill="#888888" font-family="Consolas,monospace">rooms.closeRoom(id)</text>
+  <text x="1285" y="652" font-size="9" fill="#888888" font-family="Consolas,monospace">→ DELETE :8080 /api/v1/rooms/{id}</text>
+  <text x="1285" y="668" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 后端成功后从本地列表移除 + toast</text>
 
-  <text x="1295" y="703" font-size="11" font-weight="bold" fill="#cc88cc" font-family="PingFang SC,Microsoft YaHei,sans-serif">错误处理</text>
-  <text x="1295" y="723" font-size="9" fill="#888888" font-family="Consolas,monospace">apiGet → 失败返回 null</text>
-  <text x="1295" y="741" font-size="9" fill="#888888" font-family="Consolas,monospace">apiPost → catch → showToast 错误提示</text>
-  <text x="1295" y="759" font-size="9" fill="#888888" font-family="Consolas,monospace">apiDelete → catch → showToast 错误提示</text>
-  <text x="1295" y="777" font-size="9" fill="#888888" font-family="Consolas,monospace">轮询失败 → 保留上次数据, console.warn</text>
+  <text x="1285" y="698" font-size="11" font-weight="bold" fill="#cc88cc" font-family="PingFang SC,Microsoft YaHei,sans-serif">P2P 直连</text>
+  <text x="1285" y="716" font-size="9" fill="#888888" font-family="Consolas,monospace">P2PView 选角色（房主 / 玩家）</text>
+  <text x="1285" y="732" font-size="9" fill="#888888" font-family="Consolas,monospace">→ p2p.start(role, payload)</text>
+  <text x="1285" y="748" font-size="9" fill="#888888" font-family="Consolas,monospace">→ POST :8081 /api/v1/p2p/start</text>
+  <text x="1285" y="764" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 1s 轮询 GET /api/v1/p2p/status</text>
+  <text x="1285" y="780" font-size="9" fill="#888888" font-family="Consolas,monospace">   直到离开活跃状态（gathering/punching…）</text>
+  <text x="1285" y="796" font-size="9" fill="#888888" font-family="Consolas,monospace">→ 停止：取消定时器 + POST /p2p/stop</text>
 
-  <text x="1295" y="815" font-size="11" font-weight="bold" fill="#aaaaaa" font-family="PingFang SC,Microsoft YaHei,sans-serif">关键 API 对照</text>
-  <text x="1295" y="835" font-size="9" fill="#888888" font-family="Consolas,monospace">apiGet(path)       → GET 请求</text>
-  <text x="1295" y="853" font-size="9" fill="#888888" font-family="Consolas,monospace">apiPost(path,body) → POST JSON</text>
-  <text x="1295" y="871" font-size="9" fill="#888888" font-family="Consolas,monospace">apiDelete(path)    → DELETE</text>
-  <text x="1295" y="889" font-size="9" fill="#888888" font-family="Consolas,monospace">syncAll()          → 并行拉取 GET stats+rooms+config</text>
+  <text x="1285" y="826" font-size="11" font-weight="bold" fill="#aaaaaa" font-family="PingFang SC,Microsoft YaHei,sans-serif">主题 / 设备 / 状态灯</text>
+  <text x="1285" y="844" font-size="9" fill="#888888" font-family="Consolas,monospace">theme store 写 localStorage（yunyi_theme_v1）</text>
+  <text x="1285" y="860" font-size="9" fill="#888888" font-family="Consolas,monospace">GUI 注入 onDeviceInfo / onDeviceUsage → 主页</text>
+  <text x="1285" y="876" font-size="9" fill="#888888" font-family="Consolas,monospace">#net-dot / #net-status → 标题栏连接状态</text>
 
-  <text x="1295" y="915" font-size="10" fill="#e05555" font-family="PingFang SC,Microsoft YaHei,sans-serif">已修复: error_handler 不再覆盖路由 404</text>
-  <text x="1295" y="933" font-size="9" fill="#888888" font-family="Consolas,monospace">res.body.empty() 检查防止覆盖已有响应体</text>
+  <text x="1285" y="906" font-size="11" font-weight="bold" fill="#aaaaaa" font-family="PingFang SC,Microsoft YaHei,sans-serif">错误处理</text>
+  <text x="1285" y="924" font-size="9" fill="#888888" font-family="Consolas,monospace">api/http.ts 抛 ApiError(status, message)</text>
+  <text x="1285" y="940" font-size="9" fill="#888888" font-family="Consolas,monospace">轮询失败：静默保留上次数据</text>
+  <text x="1285" y="956" font-size="9" fill="#888888" font-family="Consolas,monospace">用户操作失败 → ToastHost 提示</text>
+  <text x="1285" y="972" font-size="9" fill="#888888" font-family="Consolas,monospace">「无法连接服务」= fetch 抛错（后端未启动）</text>
 
-  <!-- 图例 -->
-  <text x="1295" y="925" font-size="11" font-weight="bold" fill="#aaaaaa" font-family="PingFang SC,Microsoft YaHei,sans-serif">图例</text>
-  <line x1="1295" y1="941" x2="1340" y2="941" stroke="#6faa6f" stroke-width="2" marker-end="url(#aGet)"/>
-  <text x="1350" y="944" font-size="9" fill="#888888" font-family="Consolas,monospace">GET 查询</text>
-  <line x1="1295" y1="957" x2="1340" y2="957" stroke="#e8b23d" stroke-width="2" marker-end="url(#aPost)"/>
-  <text x="1350" y="960" font-size="9" fill="#888888" font-family="Consolas,monospace">POST 创建</text>
-  <line x1="1295" y1="973" x2="1340" y2="973" stroke="#e05555" stroke-width="2" marker-end="url(#aDel)"/>
-  <text x="1350" y="976" font-size="9" fill="#888888" font-family="Consolas,monospace">DELETE 删除</text>
-  <line x1="1295" y1="989" x2="1340" y2="989" stroke="#5a8ec0" stroke-width="1" stroke-dasharray="3,2"/>
-  <text x="1350" y="992" font-size="9" fill="#888888" font-family="Consolas,monospace">轮询 / 定时任务</text>
+  <text x="1285" y="1002" font-size="11" font-weight="bold" fill="#aaaaaa" font-family="PingFang SC,Microsoft YaHei,sans-serif">图例</text>
+  <line x1="1285" y1="1016" x2="1330" y2="1016" stroke="#6faa6f" stroke-width="2" marker-end="url(#aGet)"/>
+  <text x="1340" y="1019" font-size="9" fill="#888888" font-family="Consolas,monospace">GET 查询</text>
+  <line x1="1285" y1="1032" x2="1330" y2="1032" stroke="#e8b23d" stroke-width="2" marker-end="url(#aPost)"/>
+  <text x="1340" y="1035" font-size="9" fill="#888888" font-family="Consolas,monospace">POST 操作</text>
+  <line x1="1285" y1="1048" x2="1330" y2="1048" stroke="#e05555" stroke-width="2" marker-end="url(#aDel)"/>
+  <text x="1340" y="1051" font-size="9" fill="#888888" font-family="Consolas,monospace">DELETE 关闭</text>
+  <line x1="1285" y1="1064" x2="1330" y2="1064" stroke="#5a8ec0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="1340" y="1067" font-size="9" fill="#888888" font-family="Consolas,monospace">轮询 / 定时任务</text>
 
-  <text x="1425" y="1030" font-size="9" fill="#555555" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 yunyi.html · 2026-07-26 (v1.2.0 正式版)</text>
+  <text x="1425" y="1090" font-size="9" fill="#555555" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">云驿 frontend/（Vue 3 + Vite）· 2026-12-16 (v1.3.0)</text>
 
   <!-- ============================================================ -->
-  <!--  底部: 房间 CRUD 完整流程                                       -->
+  <!--  底部: 房间生命周期完整流程                                       -->
   <!-- ============================================================ -->
 
-  <rect x="50" y="610" width="800" height="130" rx="10" fill="#222233" stroke="#444466" stroke-width="1.5" filter="url(#sh)"/>
-  <text x="450" y="636" font-size="14" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间生命周期完整流程（房主视角）</text>
-  <line x1="65" y1="646" x2="835" y2="646" stroke="#333344" stroke-width="0.5"/>
+  <rect x="50" y="810" width="800" height="130" rx="10" fill="#222233" stroke="#444466" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="450" y="836" font-size="14" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间生命周期完整流程（房主视角）</text>
+  <line x1="65" y1="846" x2="835" y2="846" stroke="#333344" stroke-width="0.5"/>
 
-  <text x="80" y="670" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">1. 打开创建弹窗</text>
-  <text x="240" y="670" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">2. POST /rooms</text>
-  <text x="380" y="670" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">3. RoomResult{code}</text>
-  <text x="540" y="670" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">4. 复制分享连接码</text>
-  <text x="700" y="670" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">5. 玩家连入 → 隧道配对</text>
+  <text x="80" y="870" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">1. 打开创建弹窗</text>
+  <text x="240" y="870" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">2. POST :8081 /rooms</text>
+  <text x="400" y="870" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">3. 201 { connectionCode }</text>
+  <text x="575" y="870" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">4. 复制分享连接码</text>
+  <text x="710" y="870" font-size="10" fill="#ccaa77" font-family="Consolas,monospace">5. 玩家连入 → 配对</text>
 
-  <text x="80" y="698" font-size="10" fill="#88aacc" font-family="Consolas,monospace">6. 查看详情(玩家列表)</text>
-  <text x="240" y="698" font-size="10" fill="#88aacc" font-family="Consolas,monospace">7. 5s轮询更新状态</text>
-  <text x="400" y="698" font-size="10" fill="#cc8866" font-family="Consolas,monospace">8. 关闭/强制关闭</text>
-  <text x="560" y="698" font-size="10" fill="#cc8866" font-family="Consolas,monospace">9. DELETE /rooms/:id</text>
-  <text x="720" y="698" font-size="10" fill="#cc6666" font-family="Consolas,monospace">10. 删除房间(前端)</text>
+  <text x="80" y="898" font-size="10" fill="#88aacc" font-family="Consolas,monospace">6. 查看详情（玩家列表）</text>
+  <text x="260" y="898" font-size="10" fill="#88aacc" font-family="Consolas,monospace">7. 5s 轮询更新状态</text>
+  <text x="430" y="898" font-size="10" fill="#cc8866" font-family="Consolas,monospace">8. 关闭 / 强制关闭</text>
+  <text x="580" y="898" font-size="10" fill="#cc8866" font-family="Consolas,monospace">9. DELETE :8080 /rooms/:id</text>
+  <text x="735" y="898" font-size="10" fill="#cc6666" font-family="Consolas,monospace">10. 成功后移除</text>
 
   <!-- 流程连线 -->
-  <line x1="190" y1="663" x2="235" y2="663" stroke="#e8b23d" stroke-width="1" marker-end="url(#aPost)"/>
-  <line x1="345" y1="663" x2="375" y2="663" stroke="#6faa6f" stroke-width="1" marker-end="url(#aGet)"/>
-  <line x1="490" y1="663" x2="535" y2="663" stroke="#aaaacc" stroke-width="1" marker-end="url(#aEvt)"/>
-  <line x1="645" y1="663" x2="695" y2="663" stroke="#5a8ec0" stroke-width="1" marker-end="url(#aPoll)"/>
+  <line x1="190" y1="863" x2="235" y2="863" stroke="#e8b23d" stroke-width="1" marker-end="url(#aPost)"/>
+  <line x1="365" y1="863" x2="395" y2="863" stroke="#6faa6f" stroke-width="1" marker-end="url(#aGet)"/>
+  <line x1="530" y1="863" x2="570" y2="863" stroke="#aaaacc" stroke-width="1" marker-end="url(#aPoll)"/>
+  <line x1="680" y1="863" x2="705" y2="863" stroke="#5a8ec0" stroke-width="1" marker-end="url(#aPoll)"/>
 
   <!-- ============================================================ -->
-  <!-- 底部: 错误码                                                -->
+  <!-- 底部: 错误码 + 静态托管                                          -->
   <!-- ============================================================ -->
 
-  <rect x="50" y="760" width="400" height="110" rx="8" fill="#1a1a2e" stroke="#444466" stroke-width="1"/>
-  <text x="250" y="782" font-size="12" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">HTTP 错误码速查</text>
-  <text x="70" y="802" font-size="10" fill="#e05555" font-family="Consolas,monospace">200 OK</text><text x="150" y="802" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">请求成功</text>
-  <text x="70" y="820" font-size="10" fill="#e05555" font-family="Consolas,monospace">201 Created</text><text x="150" y="820" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间创建成功</text>
-  <text x="70" y="838" font-size="10" fill="#e05555" font-family="Consolas,monospace">400 BadRequest</text><text x="150" y="838" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">参数不合法</text>
-  <text x="70" y="856" font-size="10" fill="#e05555" font-family="Consolas,monospace">404 NotFound</text><text x="150" y="856" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间不存在</text>
-  <text x="250" y="802" font-size="10" fill="#e05555" font-family="Consolas,monospace">409 Conflict</text><text x="330" y="802" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">端口池已满</text>
-  <text x="250" y="820" font-size="10" fill="#e05555" font-family="Consolas,monospace">500 InternalErr</text><text x="330" y="820" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">服务器内部错误</text>
+  <rect x="50" y="960" width="400" height="110" rx="8" fill="#1a1a2e" stroke="#444466" stroke-width="1"/>
+  <text x="250" y="982" font-size="12" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">HTTP 错误码速查</text>
+  <text x="70" y="1002" font-size="10" fill="#e05555" font-family="Consolas,monospace">200 OK</text><text x="150" y="1002" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">请求成功</text>
+  <text x="70" y="1020" font-size="10" fill="#e05555" font-family="Consolas,monospace">201 Created</text><text x="150" y="1020" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间创建成功</text>
+  <text x="70" y="1038" font-size="10" fill="#e05555" font-family="Consolas,monospace">400 BadRequest</text><text x="150" y="1038" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">参数不合法</text>
+  <text x="70" y="1056" font-size="10" fill="#e05555" font-family="Consolas,monospace">404 NotFound</text><text x="150" y="1056" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">房间 / 端点不存在</text>
+  <text x="250" y="1002" font-size="10" fill="#e05555" font-family="Consolas,monospace">409 Conflict</text><text x="330" y="1002" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">端口池已满 / 已满员</text>
+  <text x="250" y="1020" font-size="10" fill="#e05555" font-family="Consolas,monospace">500/502/503/504</text><text x="345" y="1020" font-size="10" fill="#888888" font-family="PingFang SC,Microsoft YaHei,sans-serif">内部 / 连接失败 / 未连接 / 超时</text>
+
+  <rect x="470" y="960" width="380" height="110" rx="8" fill="#1a1a2e" stroke="#444466" stroke-width="1"/>
+  <text x="660" y="982" font-size="12" font-weight="bold" fill="#8888aa" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif">后端托管与路由</text>
+  <text x="486" y="1002" font-size="9.5" fill="#99aacc" font-family="Consolas,monospace">/app/   → webview/（frontend/dist，no-cache）</text>
+  <text x="486" y="1020" font-size="9.5" fill="#99aacc" font-family="Consolas,monospace">GET /   → 302 /app/（保留 query）· GET /app → 302</text>
+  <text x="486" y="1038" font-size="9.5" fill="#99aacc" font-family="Consolas,monospace">/app/TROUBLESHOOTING.md → 问题解决文档</text>
+  <text x="486" y="1056" font-size="9.5" fill="#99aacc" font-family="Consolas,monospace">/api/ 404 → JSON · 其余 404 → 纯文本 Not Found</text>
 
 </svg>
 </body>

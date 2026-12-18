@@ -8,8 +8,11 @@
 .idea/
 .vscode/
 
-# Build output (纯构建产物不入库)
-x64/
+# Build output (纯构建产物不入库；只忽略工程输出目录，别误伤 webview2-sdk/build/native/x64)
+/x64/
+/云驿/
+/云驿GUI/
+/tools/smoke/x64/
 *.pdb
 *.ilk
 *.obj
@@ -17,7 +20,7 @@ x64/
 *.tlog
 
 # WebView2 browser cache (locked files)
-*WebView2/
+*.exe.WebView2/
 
 # Logs
 logs/
@@ -25,5 +28,8 @@ logs/
 # vcpkg 临时下载缓存（非源码依赖，不入库）
 third_party/vcpkg_tmp/
 
-# public 分支专用：dist 发行产物不入开源仓库
+# Smoke test scratch output
+/tools/smoke/out/
+
+# 发行产物不入库（走 GitHub Releases）
 dist/

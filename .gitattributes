@@ -1,2 +1,6 @@
-# 第三方依赖已不入库（third_party/ 在 .gitignore）
-# 语言识别基于 NetEngine(C++) + webview2-sdk 头文件 + 文档
+# 第三方依赖（OpenSSL 头文件与库、cpp-httplib、nlohmann_json）不计入 GitHub 语言统计
+third_party/** linguist-vendored
+# 前端锁文件不计入语言统计
+frontend/package-lock.json linguist-generated
+# shell 脚本固定 LF，避免 Windows core.autocrlf=true 下被转成 CRLF 后 bash 报错
+*.sh text eol=lf

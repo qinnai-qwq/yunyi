@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="engine">
+      <UniqueIdentifier>{c4a6f358-1ae7-445b-896d-b03b43c2e4ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include">
+      <UniqueIdentifier>{e41bd25b-3d18-4a09-8f18-206953fe914f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi">
+      <UniqueIdentifier>{6e459e93-a5f3-4a53-9df4-9ad890d431c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\channel">
+      <UniqueIdentifier>{200ba73e-e191-4bcf-a226-0186bf3ee945}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\engine">
+      <UniqueIdentifier>{71652c6f-ee0d-4e74-b5bb-1fac04ca00e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\eventloop">
+      <UniqueIdentifier>{35871732-0dcf-4535-8405-b24d8c8fe4ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\log">
+      <UniqueIdentifier>{cd5ebbd5-ea79-470f-97d4-3b64d4a2f887}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\net">
+      <UniqueIdentifier>{5f368fa0-800a-4884-9edf-e9d53803160b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\p2p">
+      <UniqueIdentifier>{5f074c2f-6b4c-4b6c-905a-9d44d27b02a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\pool">
+      <UniqueIdentifier>{1cbd9966-27b0-4d70-a619-d88dfa11e393}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\protocol">
+      <UniqueIdentifier>{0f3421fe-62d9-4410-b5c7-6ab7b25b2146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\session">
+      <UniqueIdentifier>{4bf389c7-f0b5-4322-9f86-6c94ec7a803b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\tls">
+      <UniqueIdentifier>{193853d5-774f-4b14-a05a-6eb169c191d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\udp">
+      <UniqueIdentifier>{e2aed7af-721c-4161-bbe2-62b07c818fa4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\include\yunyi\util">
+      <UniqueIdentifier>{33dc5bc7-bbe4-4aea-9a33-010f84b6c003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src">
+      <UniqueIdentifier>{891d119b-35cd-4398-bfe0-7a74e0704456}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\channel">
+      <UniqueIdentifier>{b7ff886e-311e-447c-9be6-bd1a2a8b8f43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\engine">
+      <UniqueIdentifier>{2bd88264-7af7-4ee2-bab1-c7cf225a89f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\eventloop">
+      <UniqueIdentifier>{177fdc19-8870-4a1a-8b37-8c924c57c5da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\net">
+      <UniqueIdentifier>{93fc86ac-a710-40b0-a5ee-3984fc31fc6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\p2p">
+      <UniqueIdentifier>{3548a06c-0033-499a-b2ae-2825bbe1d8d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\pool">
+      <UniqueIdentifier>{247dcff9-30fc-4a8e-8379-ce761fe33af0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\protocol">
+      <UniqueIdentifier>{12f178ff-a9b6-4a82-8b53-f0e6d84e9caa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\session">
+      <UniqueIdentifier>{342af9e9-77b2-4c60-bd4d-f620aac735f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\tls">
+      <UniqueIdentifier>{97ba2eb5-e0d0-486f-be29-b00bb2e633d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\udp">
+      <UniqueIdentifier>{1aa615b3-e627-4e82-983d-232253327cac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="engine\src\util">
+      <UniqueIdentifier>{8c07787b-239e-4d9f-b23a-e786c5f3c936}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="engine\src\channel\ControlChannel.cpp">
+      <Filter>engine\src\channel</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\channel\ControlLink.cpp">
+      <Filter>engine\src\channel</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\channel\TlsChannel.cpp">
+      <Filter>engine\src\channel</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\engine\FrameDispatcher.cpp">
+      <Filter>engine\src\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\engine\Scheduler.cpp">
+      <Filter>engine\src\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\eventloop\TransportCore.cpp">
+      <Filter>engine\src\eventloop</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\net\NetUtil.cpp">
+      <Filter>engine\src\net</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\p2p\P2PTunnel.cpp">
+      <Filter>engine\src\p2p</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\pool\PortPool.cpp">
+      <Filter>engine\src\pool</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\protocol\FrameCodec.cpp">
+      <Filter>engine\src\protocol</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\session\Session.cpp">
+      <Filter>engine\src\session</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\session\Tunnel.cpp">
+      <Filter>engine\src\session</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\session\TunnelManager.cpp">
+      <Filter>engine\src\session</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\tls\TlsPskContext.cpp">
+      <Filter>engine\src\tls</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\udp\ReliableUdpChannel.cpp">
+      <Filter>engine\src\udp</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\util\ConnectionCode.cpp">
+      <Filter>engine\src\util</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\src\util\StunClient.cpp">
+      <Filter>engine\src\util</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="engine\include\yunyi\channel\ControlChannel.h">
+      <Filter>engine\include\yunyi\channel</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\channel\ControlLink.h">
+      <Filter>engine\include\yunyi\channel</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\channel\TlsChannel.h">
+      <Filter>engine\include\yunyi\channel</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\engine\FrameDispatcher.h">
+      <Filter>engine\include\yunyi\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\engine\Scheduler.h">
+      <Filter>engine\include\yunyi\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\eventloop\TransportCore.h">
+      <Filter>engine\include\yunyi\eventloop</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\log\Logger.h">
+      <Filter>engine\include\yunyi\log</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\net\NetUtil.h">
+      <Filter>engine\include\yunyi\net</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\p2p\P2PCoordinator.h">
+      <Filter>engine\include\yunyi\p2p</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\p2p\P2PTunnel.h">
+      <Filter>engine\include\yunyi\p2p</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\pool\PortPool.h">
+      <Filter>engine\include\yunyi\pool</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\protocol\FrameCodec.h">
+      <Filter>engine\include\yunyi\protocol</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\session\RateLimiter.h">
+      <Filter>engine\include\yunyi\session</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\session\Session.h">
+      <Filter>engine\include\yunyi\session</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\session\Tunnel.h">
+      <Filter>engine\include\yunyi\session</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\session\TunnelManager.h">
+      <Filter>engine\include\yunyi\session</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\tls\TlsPskContext.h">
+      <Filter>engine\include\yunyi\tls</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\udp\ReliableUdpChannel.h">
+      <Filter>engine\include\yunyi\udp</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\util\ConnectionCode.h">
+      <Filter>engine\include\yunyi\util</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\include\yunyi\util\StunClient.h">
+      <Filter>engine\include\yunyi\util</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
